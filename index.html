@@ -141,6 +141,8 @@
 
   /* About window */
   #about-win .win-body{font-family:'VT323',monospace;font-size:17px;line-height:1.5;white-space:pre-wrap;}
+  #about-cursor{animation:blink 0.9s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
 
   /* Gallery */
   #gallery-win .win-body{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;background:var(--white);}
@@ -183,6 +185,16 @@
     padding:5px 14px;font-family:Tahoma,sans-serif;font-size:12px;cursor:pointer;
   }
   .btn98:active{border-color:var(--gray-darker) var(--gray-light) var(--gray-light) var(--gray-darker);}
+
+  /* Display Properties swatches */
+  .swatch-grid{display:flex;flex-wrap:wrap;gap:10px;}
+  .swatch{
+    width:42px;height:42px;padding:0;
+    border:2px solid;border-color:var(--gray-light) var(--gray-darker) var(--gray-darker) var(--gray-light);
+    cursor:pointer;
+  }
+  .swatch:active{border-color:var(--gray-darker) var(--gray-light) var(--gray-light) var(--gray-darker);}
+  .swatch.selected{outline:2px dashed #000;outline-offset:2px;}
 
   /* ===== Taskbar ===== */
   #taskbar{
@@ -249,9 +261,55 @@
     overflow:auto;
   }
 
-  @media (max-width:640px){
-    .win{position:static !important;width:94vw !important;margin:8px auto;}
-    #desktop-scroll{padding-top:6px;}
+  @media (max-width:700px){
+    #desktop-icons{
+      position:static;
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      justify-items:center;
+      gap:20px 4px;
+      padding:18px 8px 12px;
+      width:100%;
+    }
+    .icon{width:auto;}
+    .icon svg{width:34px;height:34px;}
+    .icon span{font-size:11.5px;}
+
+    .win{
+      position:fixed !important;
+      top:8px !important; left:8px !important; right:8px !important; bottom:50px !important;
+      width:auto !important; height:auto !important;
+      margin:0 !important;
+      max-width:none;
+    }
+    .titlebar{padding:9px 6px;font-size:14px;}
+    .winbtn{width:28px;height:24px;font-size:14px;}
+    .menubar{padding:6px 8px;font-size:13px;gap:14px;}
+    .win-body{font-size:13.5px;padding:12px;}
+    #about-win .win-body{font-size:18px;}
+    .statusbar{font-size:12px;padding:5px 8px;}
+
+    .field-row label{width:70px;font-size:13px;}
+    .field-row input,#contact-message{font-size:15px;padding:7px 8px;}
+    #contact-message{min-height:100px;}
+    .btn98{padding:9px 18px;font-size:14px;}
+
+    .thumb{width:calc(50% - 6px);}
+    #gallery-win .win-body{gap:12px;justify-content:space-between;}
+    .swatch{width:52px;height:52px;}
+
+    #taskbar{height:46px;padding:4px;gap:6px;}
+    #desktop-scroll{bottom:46px;}
+    #start-btn{height:36px;font-size:14px;padding:4px 10px 4px 6px;}
+    #start-btn svg{width:20px;height:20px;}
+    #taskbar-items{overflow-x:auto;height:36px;}
+    .task-item{font-size:12.5px;padding:4px 10px;max-width:120px;height:100%;}
+    #tray{height:34px;font-size:12.5px;padding:4px 8px;}
+
+    #start-menu{width:min(78vw,260px);bottom:52px;}
+    .start-item{padding:10px 10px;font-size:14px;}
+    .start-item svg{width:22px;height:22px;}
+
     .resize-handle{display:none;}
   }
 </style>
@@ -295,34 +353,25 @@
     <svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" fill="#fff" stroke="#000"/><polygon points="20,3 26,9 20,9" fill="#c0c0c0" stroke="#000"/><rect x="9" y="7" width="9" height="2" fill="#000080"/><line x1="9" y1="13" x2="23" y2="13" stroke="#333"/><line x1="9" y1="16" x2="23" y2="16" stroke="#333"/><line x1="9" y1="19" x2="17" y2="19" stroke="#333"/><line x1="9" y1="23" x2="23" y2="23" stroke="#333"/><line x1="9" y1="26" x2="19" y2="26" stroke="#333"/></svg>
     <span>Resume.doc</span>
   </div>
+  <div class="icon" data-open="theme-win" tabindex="0">
+    <svg viewBox="0 0 32 32"><path d="M16 4 C8 4 3 9 3 15 C3 20 6.5 22.5 10 21.3 C12 20.6 11.6 18 9.6 17.7 C7.8 17.4 7 15.6 8 14 C9.3 11.9 12.5 10.3 16.5 10.3 C22.5 10.3 27 13.2 27 17.5 C27 22.3 22 26 16.5 26 C9.5 26 4 21.3 4 15" fill="#deb887" stroke="#5c4a1e" stroke-width="1.3"/><circle cx="10.5" cy="12" r="2.1" fill="#e02020"/><circle cx="16" cy="8.3" r="2.1" fill="#1a9e1a"/><circle cx="21.5" cy="10.5" r="2.1" fill="#f0c000"/><circle cx="23.5" cy="16" r="2.1" fill="#1050c0"/><circle cx="19.5" cy="21.5" r="2.1" fill="#ffffff" stroke="#999" stroke-width="0.6"/></svg>
+    <span>Display Properties</span>
+  </div>
   <div class="icon" data-open="bin-win" tabindex="0">
     <svg viewBox="0 0 32 32"><rect x="9" y="10" width="14" height="17" fill="#e0e0e0" stroke="#404040"/><rect x="7" y="7" width="18" height="4" fill="#c0c0c0" stroke="#404040"/><rect x="13" y="4" width="6" height="3" fill="#c0c0c0" stroke="#404040"/><line x1="12" y1="13" x2="12" y2="24" stroke="#808080"/><line x1="16" y1="13" x2="16" y2="24" stroke="#808080"/><line x1="20" y1="13" x2="20" y2="24" stroke="#808080"/></svg>
     <span>Recycle Bin</span>
   </div>
 </div>
 
+
 <!-- ABOUT WINDOW -->
-<div class="win" id="about-win" style="top:56px;left:24px;width:380px;height:296px;">
+<div class="win" id="about-win" style="top:56px;left:24px;width:380px;height:340px;">
   <div class="titlebar">
     <div class="tleft"><span class="ticon">📄</span><span>About Me.txt - Notepad</span></div>
     <div class="winbtns"><div class="winbtn" data-min="about-win">_</div><div class="winbtn" data-max="about-win">▢</div><div class="winbtn" data-close="about-win">✕</div></div>
   </div>
   <div class="menubar"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
-  <div class="win-body">Hey, I'm Jacob Tiger Pixton — most friends just call
-me Tiger.
-
-I'm a marketing student at the University of Montana,
-graduating Winter 2026. Originally from Portland,
-Oregon, now based in Missoula.
-
-I'm the cofounder of StarSync Studio, a real-time
-collaborative digital audio workstation. Music's a big
-part of my life outside of that too — I play drums and
-guitar, and I've put out a few albums just as a fun
-side hobby.
-
-When I'm not building or playing music: D&D, volleyball,
-skiing, and digital design keep me busy.
+  <div class="win-body"><span id="about-text"></span><span id="about-cursor">▌</span></div>
 </div>
 </div>
 
@@ -481,6 +530,27 @@ skiing, and digital design keep me busy.
     <p style="text-align:center;margin-top:20px;">The Recycle Bin is empty.<br><span style="font-size:11px;color:#555;">(all my rejected drafts, gone forever)</span></p>
   </div>
 </div>
+
+<!-- DISPLAY PROPERTIES WINDOW -->
+<div class="win" id="theme-win" style="top:608px;left:816px;width:270px;height:230px;">
+  <div class="titlebar">
+    <div class="tleft"><span class="ticon">🎨</span><span>Display Properties</span></div>
+    <div class="winbtns"><div class="winbtn" data-min="theme-win">_</div><div class="winbtn" data-close="theme-win">✕</div></div>
+  </div>
+  <div class="menubar"><span>Background</span><span>Appearance</span><span>Help</span></div>
+  <div class="win-body">
+    <p style="margin:0 0 10px;font-size:12px;">Choose a desktop background:</p>
+    <div class="swatch-grid">
+      <button class="swatch selected" data-theme="teal" style="background:#008080;" title="Classic Teal" aria-label="Classic Teal"></button>
+      <button class="swatch" data-theme="red" style="background:#a00000;" title="Red" aria-label="Red"></button>
+      <button class="swatch" data-theme="green" style="background:#007a00;" title="Green" aria-label="Green"></button>
+      <button class="swatch" data-theme="yellow" style="background:#c9a400;" title="Yellow" aria-label="Yellow"></button>
+      <button class="swatch" data-theme="blue" style="background:#1040a0;" title="Blue" aria-label="Blue"></button>
+      <button class="swatch" data-theme="white" style="background:#ffffff;" title="White" aria-label="White"></button>
+    </div>
+  </div>
+  <div class="statusbar"><div>Click a color to apply</div></div>
+</div>
 </div>
 
 <!-- TASKBAR -->
@@ -501,6 +571,7 @@ skiing, and digital design keep me busy.
     <div class="start-item" data-open="gallery-win"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="20" fill="#ffd966" stroke="#7a5c00"/></svg>Music I've Made</div>
     <div class="start-item" data-open="contact-win"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="17" fill="#fff" stroke="#000"/><polyline points="4,8 16,18 28,8" fill="none" stroke="#000"/></svg>Contact</div>
     <div class="start-item" data-open="resume-win"><svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" fill="#fff" stroke="#000"/><rect x="9" y="7" width="9" height="2" fill="#000080"/><line x1="9" y1="13" x2="23" y2="13" stroke="#333"/><line x1="9" y1="16" x2="23" y2="16" stroke="#333"/></svg>Resume</div>
+    <div class="start-item" data-open="theme-win"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#deb887" stroke="#5c4a1e"/><circle cx="12" cy="12" r="2.3" fill="#e02020"/><circle cx="20" cy="12" r="2.3" fill="#1050c0"/><circle cx="16" cy="20" r="2.3" fill="#1a9e1a"/></svg>Display Properties</div>
     <div class="start-sep"></div>
     <div class="start-item" id="shutdown-item"><svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="10" fill="none" stroke="#000" stroke-width="2"/><line x1="16" y1="6" x2="16" y2="16" stroke="#000" stroke-width="2"/></svg>Shut Down...</div>
   </div>
@@ -515,6 +586,28 @@ skiing, and digital design keep me busy.
   const taskbarItems = document.getElementById('taskbar-items');
   let zTop = 20;
   const taskBtns = {};
+
+  const ABOUT_TEXT = `I'm Jacob Tiger Pixton — most people just call me Tiger.
+
+I'm a marketing student at the University of Montana's College of Business, graduating Winter 2026 with a 3.75 GPA and working toward the Davidson Honors College Certificate.
+
+I currently serve as CMO of StarSync Studio, a real-time collaborative digital audio workstation, where I lead brand positioning, marketing strategy, pitch materials, and investor outreach. Through StarSync I've pitched at the Web Summit ALPHA Program and taken part in accelerators including LAUNCH, C2M Beta, and the UM Startup Studio, plus competed at TigerLaunch (Princeton-run, hosted at UC Berkeley) and the MSU $100K Venture Competition — top-3 finishes at both. I also won 1st place and $15,000 at the John Ruffato Startup Challenge.
+
+Outside of marketing and startups, I play drums and guitar, put out music as a hobby, and spend my free time with D&D, volleyball, and skiing.`;
+
+  let aboutTyping = null;
+  function typeAbout(){
+    const el = document.getElementById('about-text');
+    if(!el) return;
+    if(aboutTyping) clearInterval(aboutTyping);
+    el.textContent='';
+    let i=0;
+    aboutTyping = setInterval(()=>{
+      el.textContent += ABOUT_TEXT[i];
+      i++;
+      if(i>=ABOUT_TEXT.length) clearInterval(aboutTyping);
+    }, 16);
+  }
 
   function titleOf(id){
     return document.querySelector('#'+id+' .titlebar .tleft span:last-child').textContent;
@@ -553,11 +646,13 @@ skiing, and digital design keep me busy.
 
   function openWin(id){
     const w = document.getElementById(id);
+    const wasOpen = w.classList.contains('open') && w.style.display==='flex';
     w.classList.add('open');
     w.style.display='flex';
     makeTaskButton(id);
     focusWin(id);
     closeStart();
+    if(id==='about-win' && !wasOpen) typeAbout();
   }
 
   function closeWin(id){
@@ -591,17 +686,20 @@ skiing, and digital design keep me busy.
       w.dataset.maxed='0';
     } else {
       w.dataset.pt=w.style.top; w.dataset.pl=w.style.left; w.dataset.pw=w.style.width; w.dataset.ph=w.style.height;
-      w.style.top='0px'; w.style.left='0px'; w.style.width='100vw'; w.style.height='calc(100vh - 32px)';
+      const taskbarH = document.getElementById('taskbar').offsetHeight;
+      w.style.top='0px'; w.style.left='0px'; w.style.width='100vw'; w.style.height='calc(100vh - '+taskbarH+'px)';
       w.dataset.maxed='1';
     }
   }));
+
+  function isMobile(){ return window.matchMedia('(max-width:700px)').matches; }
 
   wins.forEach(w=>{
     w.addEventListener('mousedown', ()=> focusWin(w.id));
     const bar = w.querySelector('.titlebar');
     let dragging=false, ox=0, oy=0;
     bar.addEventListener('mousedown', e=>{
-      if(e.target.closest('.winbtn')) return;
+      if(e.target.closest('.winbtn') || isMobile()) return;
       dragging=true; ox=e.clientX-w.offsetLeft; oy=e.clientY-w.offsetTop;
       focusWin(w.id);
     });
@@ -665,7 +763,32 @@ skiing, and digital design keep me busy.
   }
   tick(); setInterval(tick,1000);
 
-  // open About + Gallery by default after boot
+  // Display Properties: desktop background color
+  const THEMES = {
+    teal:   ['#008080', '#009090'],
+    red:    ['#8b0000', '#a30000'],
+    green:  ['#006400', '#007a00'],
+    yellow: ['#8a7000', '#a68a00'],
+    blue:   ['#0d2f8a', '#1040a0'],
+    white:  ['#f4f4f4', '#e4e4e4']
+  };
+  function applyTheme(name, persist){
+    const t = THEMES[name] || THEMES.teal;
+    document.body.style.background =
+      'repeating-conic-gradient(' + t[0] + ' 0% 25%, ' + t[1] + ' 0% 50%) 0 0/3px 3px, ' + t[0];
+    document.querySelectorAll('.swatch').forEach(s=> s.classList.toggle('selected', s.dataset.theme===name));
+    if(persist){ try{ localStorage.setItem('desktopTheme', name); }catch(e){} }
+  }
+  document.querySelectorAll('.swatch').forEach(s=>{
+    s.addEventListener('click', ()=> applyTheme(s.dataset.theme, true));
+  });
+  (function restoreTheme(){
+    try{
+      const saved = localStorage.getItem('desktopTheme');
+      if(saved && THEMES[saved]) applyTheme(saved, false);
+    }catch(e){}
+  })();
+
   // windows stay closed until the user opens them
 })();
 </script>
